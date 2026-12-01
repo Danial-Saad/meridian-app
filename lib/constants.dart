@@ -201,4 +201,4 @@ Color hexToColor(String hex) {
 /// The version shown in Settings -> About. Keep it equal to `version:` in
 /// pubspec.yaml (x.y.z+N); test/app_version_test.dart fails when they drift.
 const String kAppVersionName = '3.2.1';
-const int kAppBuildNumber = 9;
+const int kAppBuildNumber = 10;

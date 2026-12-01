@@ -55,7 +55,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/${backupFileName()}');
       await file.writeAsString(json);
-      await Share.shareXFiles([XFile(file.path)], text: 'Meridian backup');
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path)], text: 'Meridian backup'),
+      );
       if (context.mounted) {
         store.notify(ToastKind.success, AppLocalizations.of(context)!.backupReadyToast);
       }

@@ -54,9 +54,11 @@ class VictoryCardExport {
     final dir = await getTemporaryDirectory();
     final file = File(p.join(dir.path, _fileName()));
     await file.writeAsBytes(png, flush: true);
-    await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'image/png')],
-      text: text,
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path, mimeType: 'image/png')],
+        text: text,
+      ),
     );
   }
 
