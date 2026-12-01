@@ -1,0 +1,61 @@
+name: meridian
+description: "Meridian — a local-first personal productivity app."
+publish_to: 'none'
+version: 3.2.1+10
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.6
+  shared_preferences: ^2.2.3
+  provider: ^6.1.2
+  url_launcher: ^6.2.6
+  file_picker: ^13.4.0   # Updated for built-in Kotlin support
+  share_plus: ^13.3.1   # Updated for built-in Kotlin support
+  path_provider: ^2.1.5
+  image_picker: ^1.2.1
+  path: ^1.9.1
+  google_fonts: ^6.3.2
+  flutter_local_notifications: ^19.0.0
+  timezone: ^0.10.1
+  flutter_timezone: ^5.0.1
+  flutter_svg: ^2.0.10+1
+  window_manager: ^0.4.3
+  flutter_soloud: ^5.2.1   # Focus ambient sounds (gapless loops, Android + Windows)
+  audio_session: ^0.2.0    # pause / duck the ambient sound for calls and other apps
+  gal: ^2.3.1             # save the victory card image to the photo gallery (Android / iOS)
+  in_app_update: ^5.0.0   # Updated for built-in Kotlin support
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/illustrations/
+    - assets/sounds/
+    - google_fonts/
+
+# DO NOT run `dart run flutter_launcher_icons` for this project: it writes the
+# adaptive-icon foreground at 48-192 px, but Android draws that layer at
+# 108/216/324/432 px, so the launcher icon came out blurry and small. Use
+# `python tools/generate_launcher_icons.py` instead (it sizes every layer for
+# its real canvas). The block below is kept only as documentation of the source image.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+  adaptive_icon_foreground_scale: 0.8

@@ -1,0 +1,26 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    # This folder holds the previous app-blocking feature's source,
+    # preserved on request so it can be restored later rather than
+    # rewritten from scratch (see working notes on the blocking-feature
+    # removal). It references types like AppBlockingService and
+    # InstalledApp that no longer exist anywhere in the live app, so
+    # `flutter analyze` — which scans every .dart file under the project
+    # root by default, regardless of folder name — correctly flagged it
+    # as 19 errors. Excluded the same way build/ and android/ already
+    # are: this is inert reference material, not part of the app being
+    # built, and was never meant to compile on its own.
+    - _archived_blocking_feature/**
+    - web/**
+    - windows/**
+    - ios/**
+    - macos/**
+    - linux/**
+include: package:flutter_lints/flutter.yaml
+
+# No custom rule overrides. This project was written and reviewed by hand
+# without running `flutter analyze` (see README -> "What I could not
+# verify"), so treat the first real analyze/build pass as expected to
+# surface a few lints worth a look, not necessarily bugs.
